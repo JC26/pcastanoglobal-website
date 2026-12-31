@@ -28,6 +28,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<style>
+.leadform{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.leadform .leadcta{color:var(--text);font-weight:600;margin:0 0 2px;line-height:1.4}
+.leadform input,.leadform select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;box-sizing:border-box}
+.leadform input::placeholder{color:var(--faint,#8a93a3)}
+.leadform select:invalid{color:var(--faint,#8a93a3)}
+.leadform .btn{margin-top:4px;cursor:pointer;border:none;text-align:center}
+.leadform .btn:disabled{opacity:.6;cursor:default}
+.leadmsg{font-size:.9rem;min-height:1em;line-height:1.4}
+.leadmsg.err{color:#e0a43b}
+.leadmsg.ok{color:var(--text)}
+</style>
 </head>
 <body>
 
@@ -169,7 +181,21 @@
         <div class="band" id="band">Answer the questions</div>
         <div class="summary" id="summary">Your indicative AI exposure will appear here as you answer.</div>
         <ul class="flags" id="flags"></ul>
-        <a class="btn" id="book" href="mailto:info@pcastanoglobal.com?subject=AI%20readiness%20snapshot">Book a Health Check</a>
+        <form class="leadform" id="leadform" novalidate>
+          <p class="leadcta">Want the full breakdown and a short Health Check? Leave your details and we'll walk you through what this means for your business.</p>
+          <input type="text" id="lname" placeholder="Full name" autocomplete="name">
+          <input type="email" id="lemail" placeholder="Work email" autocomplete="email">
+          <input type="text" id="lcompany" placeholder="Company" autocomplete="organization">
+          <select id="lcountry" required>
+            <option value="" disabled selected>Where are you based?</option>
+            <option value="US">United States</option>
+            <option value="UK">United Kingdom</option>
+            <option value="UAE">United Arab Emirates</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="submit" class="btn" id="book">Send my details</button>
+          <div class="leadmsg" id="leadmsg" role="status" aria-live="polite"></div>
+        </form>
         <div class="disc">This is an indicative self-assessment to start a conversation, not a formal audit. Your answers stay in your browser until you choose to send them.</div>
       </div>
     </div>
@@ -199,6 +225,7 @@
 <script>
 (function(){
   var state={size:null,sizeLbl:"",sector:"",embed:null,embedLbl:"",areas:[],concerns:[],policy:null};
+  var last={band:"",score:""};
   function single(group,cb){
     document.querySelectorAll("#"+group+" .copt").forEach(function(o){
       o.onclick=function(){
@@ -250,15 +277,36 @@
     var fl=document.getElementById("flags");
     fl.innerHTML=flags.map(function(f){return "<li>"+f+"</li>";}).join("");
 
-    var body="AI readiness snapshot%0D%0A%0D%0A"
-      +"Size: "+(state.sizeLbl||"-")+"%0D%0A"
-      +"Sector: "+(state.sector||"-")+"%0D%0A"
-      +"AI maturity: "+(state.embedLbl||"-")+"%0D%0A"
-      +"Used in: "+(state.areas.join(", ")||"-")+"%0D%0A"
-      +"Concerns: "+(state.concerns.join(", ")||"-")+"%0D%0A"
-      +"Written AI policy: "+(state.policy||"-")+"%0D%0A"
-      +"Indicative result: "+band+" ("+score+"/100)";
-    document.getElementById("book").href="mailto:info@pcastanoglobal.com?subject=AI%20readiness%20snapshot&body="+body;
+    last.band = band.replace(" exposure","");
+    last.score = score;
+  }
+
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz4CRBvoQwblNiHnW9ilZxViMAM3R4ggNtvwYW6OFkuunD-ELTEjCuYn_FSN0-n9V4DFw/exec";
+
+  function val(id){ var el=document.getElementById(id); return el?el.value.trim():""; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+  var form=document.getElementById("leadform");
+  if(form){
+    form.addEventListener("submit",function(ev){
+      ev.preventDefault();
+      var name=val("lname"), email=val("lemail"), company=val("lcompany"), country=val("lcountry");
+      var msg=document.getElementById("leadmsg");
+      if(!name||!email||!company||!country){ msg.className="leadmsg err"; msg.textContent="Please add your name, work email, company and country."; return; }
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ msg.className="leadmsg err"; msg.textContent="That email doesn't look right. Please check it."; return; }
+      msg.textContent="";
+      var btn=document.getElementById("book"); btn.disabled=true; btn.textContent="Sending...";
+      var payload={ name:name, email:email, company:company, country:country,
+        sector:state.sector||"", size:state.sizeLbl||"", embed:state.embedLbl||"",
+        areas:state.areas.join(", "), concerns:state.concerns.join(", "),
+        policy:(state.policy==="yes"?"Yes":(state.policy==="no"?"No":"")),
+        band:last.band||"", score:last.score };
+      fetch(APPS_SCRIPT_URL,{ method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(payload) })
+        .then(done).catch(done);
+      function done(){
+        form.innerHTML='<p class="leadcta">Thank you, '+esc(name)+'. We have your snapshot and we\'ll be in touch at '+esc(email)+' shortly.</p>';
+      }
+    });
   }
 })();
 </script>
