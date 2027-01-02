@@ -138,7 +138,7 @@
       <h2>The failures that stop the work.</h2>
       <p>Every business that leans on AI carries the same handful of exposures. Resilience work pulls each one back into a managed range.</p>
     </div>
-    <div class="protect-grid">
+    <div class="protect-stack">
       <div class="radarwrap">
         <svg id="radar" viewBox="0 0 420 360" role="img" aria-label="Radar chart comparing typical AI exposure against exposure after resilience work across six dimensions"></svg>
         <div class="legend">
@@ -147,12 +147,29 @@
         </div>
         <div class="illus">Illustrative profile across six exposure dimensions.</div>
       </div>
-      <div class="rlist">
-        <div class="ri"><div class="dot"></div><div><h4>Availability</h4><p>A provider outage takes out the system your team runs on, with no manual path ready.</p></div></div>
-        <div class="ri"><div class="dot"></div><div><h4>Accuracy</h4><p>A confident, wrong output flows into reporting or customer work before anyone catches it.</p></div></div>
-        <div class="ri"><div class="dot"></div><div><h4>Vendor independence</h4><p>A vendor changes the model, the terms or the price, and a core process has to change overnight.</p></div></div>
-        <div class="ri"><div class="dot"></div><div><h4>Human capability</h4><p>The manual process AI replaced is gone, and the people who knew it have moved on.</p></div></div>
-        <div class="ri"><div class="dot"></div><div><h4>Oversight &amp; continuity</h4><p>No one owns the checks, and there is no tested plan for the day the AI is not there.</p></div></div>
+      <div class="protect-cols">
+        <div class="rcol">
+          <h3 class="rcol-h">What we can do</h3>
+          <ul class="rl green">
+            <li>Availability</li>
+            <li>Accuracy</li>
+            <li>Vendor independence</li>
+            <li>Human capability</li>
+            <li>Monitoring</li>
+            <li>Continuity</li>
+          </ul>
+        </div>
+        <div class="rcol">
+          <h3 class="rcol-h">What we save you from</h3>
+          <ul class="rl gold">
+            <li>A provider outage takes out the system your team runs on, with no manual path ready.</li>
+            <li>A confident, wrong output flows into reporting or customer work before anyone catches it.</li>
+            <li>A vendor changes the model, the terms or the price, and a core process has to change overnight.</li>
+            <li>The manual process AI replaced is gone, and the people who knew it have moved on.</li>
+            <li>No one owns the checks, so a wrong or drifting output can run unnoticed.</li>
+            <li>There is no tested plan for the day the AI is not there.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -178,7 +195,7 @@
       <div class="row"><span>Format</span><b>Remote, 2 weeks</b></div>
       <div class="row"><span>You get</span><b>Scorecard + roadmap</b></div>
       <div class="row"><span>Standards</span><b>NIST / ISO 22301</b></div>
-      <div class="row"><span>Investment</span><b>Fixed fee</b></div>
+      <div class="row"><span>Investment</span><b>Fixed fee <span class="pay">(payable at call booking)</span></b></div>
       <a class="btn" href="mailto:info@pcastanoglobal.com?subject=AI%20Resilience%20Health%20Check">Book a discovery call</a>
     </div>
   </div>
@@ -205,7 +222,7 @@
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">Who you work with</span>
-      <h2>Senior people, in each market.</h2>
+      <h2>Experienced professionals, in each market.</h2>
       <p>You deal directly with the people running the work, not an account layer behind them.</p>
     </div>
     <div class="teambio">
@@ -260,7 +277,7 @@
 (function(){
   var svg=document.getElementById('radar'); if(!svg) return;
   var cx=210,cy=180,R=118,N=6,NS="http://www.w3.org/2000/svg";
-  var axes=["Availability","Accuracy","Vendor\nindependence","Human\ncapability","Oversight","Continuity"];
+  var axes=["Availability","Accuracy","Vendor\nindependence","Human\ncapability","Monitoring","Continuity"];
   var exposed=[.9,.82,.92,.74,.86,.8];
   var managed=[.32,.36,.3,.42,.3,.34];
   function pt(i,v){var a=-Math.PI/2+i*2*Math.PI/N;return [cx+R*v*Math.cos(a),cy+R*v*Math.sin(a)];}

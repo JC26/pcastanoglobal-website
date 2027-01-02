@@ -83,19 +83,25 @@ section{padding:88px 0}
 
 /* protect / radar */
 .expose{background:var(--slate);border-top:1px solid var(--line)}
-.protect-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-@media(max-width:860px){.protect-grid{grid-template-columns:1fr;gap:34px}}
+.protect-stack{display:flex;flex-direction:column;gap:42px}
+.protect-stack .radarwrap{max-width:560px;width:100%;margin:0 auto}
 .radarwrap{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .radarwrap svg{width:100%;height:auto}
 .legend{display:flex;gap:22px;justify-content:center;margin-top:6px;flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--dim)}
 .legend i{width:13px;height:13px;border-radius:3px;display:inline-block}
 .illus{text-align:center;font-size:.72rem;color:var(--faint);margin-top:10px}
-.rlist{display:flex;flex-direction:column;gap:16px}
-.rlist .ri{display:grid;grid-template-columns:auto 1fr;gap:14px}
-.rlist .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);margin-top:7px}
-.rlist h4{font-family:var(--display);font-weight:600;font-size:1rem;margin-bottom:3px}
-.rlist p{font-size:.93rem;color:var(--dim)}
+.protect-cols{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+@media(max-width:760px){.protect-cols{grid-template-columns:1fr;gap:30px}}
+.rcol-h{font-family:var(--display);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+.rl{list-style:none;display:flex;flex-direction:column;gap:13px}
+.rl li{position:relative;padding-left:24px;font-size:.98rem;line-height:1.4}
+.rl li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:50%}
+.rl.green li{color:var(--text);font-weight:500}
+.rl.green li::before{background:#6FAE8F}
+.rl.gold li{color:var(--dim)}
+.rl.gold li::before{background:var(--accent)}
+.offercard .pay{display:block;text-align:right;font-family:var(--body);font-weight:400;font-size:.75rem;color:#8a8b84;margin-top:3px}
 
 /* offer */
 .offer{background:var(--paper);color:var(--paper-ink)}
