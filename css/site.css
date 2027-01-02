@@ -27,6 +27,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.82);backdrop-f
 .mark{display:flex;align-items:baseline;gap:9px}
 .mark b{font-family:var(--display);font-weight:800;font-size:1.05rem}
 .mark span{font-size:.72rem;color:var(--faint)}
+a.mark{text-decoration:none;color:inherit}
 nav.links{display:flex;gap:24px;font-size:.88rem;color:var(--dim)}
 nav.links a:hover{color:var(--text)}
 nav.links a.on{color:var(--text)}
@@ -197,7 +198,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
 
 /* ---- video stage (explainer films under the hero) ---- */
 .vstage{padding:44px 0 12px;background:var(--ink)}
-.vstage .wrap{max-width:940px}
 .vstage .vlabel{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
 .vstage .vlabel .eyebrow{white-space:nowrap}
 .vstage .vlabel .rule{height:1px;flex:1;max-width:140px;background:var(--line)}
