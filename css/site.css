@@ -194,3 +194,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;
 .rescard .flags li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}
 .rescard .btn{margin-top:20px;width:100%;text-align:center}
 .rescard .disc{font-size:.72rem;color:var(--faint);margin-top:14px;line-height:1.5}
+
+/* ---- video stage (explainer films under the hero) ---- */
+.vstage{padding:44px 0 12px;background:var(--ink)}
+.vstage .wrap{max-width:940px}
+.vstage .vlabel{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:18px}
+.vstage .vlabel .eyebrow{white-space:nowrap}
+.vstage .vlabel .rule{height:1px;flex:1;max-width:140px;background:var(--line)}
+.vframe{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 26px 70px rgba(0,0,0,.5)}
+.vframe::after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(224,164,59,.10)}
+.vframe video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.vcap{text-align:center;color:var(--faint);font-size:.8rem;margin-top:14px;letter-spacing:.02em}
+.vcap b{color:var(--dim);font-weight:600}
